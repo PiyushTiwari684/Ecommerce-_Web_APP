@@ -44,6 +44,13 @@ app.use("/api/v1/shop/cart", authenticate, shopCartRoutes);
 app.use("/api/v1/shop/address", authenticate, shopAddressRoutes);
 app.use("/api/v1/shop/order", authenticate, shopOrderRoutes);
 
+app.get('/',(req,res)=>{
+  res.send({
+    activeStatus:true,
+    error:false,
+  })
+});
+
 app.use(error);
 
 module.exports = app;
