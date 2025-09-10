@@ -27,7 +27,9 @@ const login = expressAsyncHandler(async (req, res, next) => {
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
   });
-  new ApiResponse(true, "User logged in successfully", user, 200, token).send(res);
+  new ApiResponse(true, "User logged in successfully", user, 200, token).send(
+    res
+  );
 });
 
 const logout = expressAsyncHandler(async (req, res) => {
@@ -37,7 +39,9 @@ const logout = expressAsyncHandler(async (req, res) => {
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   });
 
-  return new ApiResponse(true, "User logged out successfully", null, 200).send(res);
+  return new ApiResponse(true, "User logged out successfully", null, 200).send(
+    res
+  );
 });
 
 //! for frontend
